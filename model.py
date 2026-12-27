@@ -22,8 +22,22 @@ def impute_nan_with_mean(X):
     col_means = np.nan_to_num(col_means, nan=0.0)
     return np.where(np.isnan(X), col_means, X)
 
-# Step 2 - compute_iqr_bounds (not yet solved)
-# TODO: implement
+# Step 2 - compute_iqr_bounds
+def compute_iqr_bounds(X, k=1.5):
+    # TODO: Compute per-column lower/upper clip bounds using the IQR rule.
+    
+    X = np.asarray(X, dtype=float)
+    
+    # Calculate Q1 (25th percentile) and Q3 (75th percentile) per column
+    q1 = np.nanpercentile(X, 25, axis=0)
+    q3 = np.nanpercentile(X, 75, axis=0)
+    
+    # Compute Interquartile Range and bounds
+    iqr = q3 - q1
+    lower_bounds = q1 - k * iqr
+    upper_bounds = q3 + k * iqr
+    
+    return lower_bounds, upper_bounds
 
 # Step 3 - clip_columns (not yet solved)
 # TODO: implement
